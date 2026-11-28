@@ -1,1402 +1,800 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-    />
-    <meta name="theme-color" content="#FAF7F2" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="manifest" href="./manifest.json" />
-    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./icon.svg" />
-    <title>QuickPay</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #faf7f2;
-        --surface: #fffdf9;
-        --cream: #f5f0e6;
-        --border: #e6dfd3;
-        --ink: #141413;
-        --muted: #6b665c;
-        --accent: #d96b27;
-        --accent-dark: #b85418;
-        --accent-tint: #fbece2;
-        --danger: #c93b2b;
-        --danger-tint: #fdf0ee;
-      }
-      * {
-        box-sizing: border-box;
-        font-family: "Plus Jakarta Sans", sans-serif;
-        -webkit-tap-highlight-color: transparent;
-      }
-      body {
-        background: radial-gradient(
-          circle at 50% 0%,
-          #f3ece1 0%,
-          var(--bg) 55%
-        );
-        color: var(--ink);
-        margin: 0;
-        padding: 0;
-        display: flex;
-        justify-content: center;
-        min-height: 100vh;
-      }
-      .app {
-        width: 100%;
-        max-width: 430px;
-        padding: 20px 18px 96px;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>QuickPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFDF9;
+      --cream: #F5F0E6;
+      --border: #E6DFD3;
+      --ink: #141413;
+      --muted: #6B665C;
+      --accent: #D96B27;
+      --accent-dark: #B85418;
+      --accent-tint: #FBECE2;
+      --danger: #C93B2B;
+      --danger-tint: #FDF0EE;
+    }
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #F3ECE1 0%, var(--bg) 55%);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app { width: 100%; max-width: 430px; padding: 20px 18px 98px; }
 
-      /* Header */
-      .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-      }
-      .header h1 {
-        font-family: "Instrument Serif", serif;
-        font-size: 30px;
-        font-weight: 400;
-        margin: 0;
-        letter-spacing: -0.3px;
-      }
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 11px;
-        font-weight: 600;
-        background: var(--surface);
-        color: var(--muted);
-        padding: 5px 11px;
-        border-radius: 999px;
-        border: 1px solid var(--border);
-        cursor: pointer;
-      }
-      .badge-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--accent);
-      }
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .header h1 { font-family: 'Instrument Serif', serif; font-size: 30px; font-weight: 400; margin: 0; letter-spacing: -0.3px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; background: var(--surface); color: var(--muted); padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); cursor: pointer; }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-      /* Views */
-      .view {
-        display: none;
-        animation: fadeSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .view.active {
-        display: block;
-      }
-      @keyframes fadeSlide {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
+    /* Views */
+    .view { display: none; animation: fadeSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .view.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-      /* Cards & Hero */
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        padding: 22px;
-        box-shadow: 0 8px 24px rgba(20, 20, 19, 0.05);
-        margin-bottom: 14px;
-      }
-      .hero-box {
-        text-align: center;
-        padding: 40px 24px;
-        margin-top: 12px;
-      }
-      .hero-title {
-        font-family: "Instrument Serif", serif;
-        font-size: 32px;
-        margin: 0 0 8px;
-        font-weight: 400;
-      }
-      .hero-sub {
-        color: var(--muted);
-        font-size: 14px;
-        margin: 0 0 28px;
-      }
-      .pay-trigger {
-        width: 128px;
-        height: 128px;
-        border-radius: 50%;
-        border: none;
-        background: var(--ink);
-        color: var(--bg);
-        font-family: "Instrument Serif", serif;
-        font-size: 30px;
-        letter-spacing: 1px;
-        cursor: pointer;
-        box-shadow: 0 0 0 10px var(--accent-tint),
-          0 12px 28px rgba(20, 20, 19, 0.18);
-        transition: transform 0.18s ease;
-      }
-      .pay-trigger:active {
-        transform: scale(0.95);
-      }
+    /* Cards & Hero */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: 0 8px 24px rgba(20, 20, 19, 0.05); margin-bottom: 14px; }
+    .hero-box { text-align: center; padding: 40px 24px; margin-top: 12px; }
+    .hero-title { font-family: 'Instrument Serif', serif; font-size: 32px; margin: 0 0 8px; font-weight: 400; }
+    .hero-sub { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+    .pay-trigger {
+      width: 128px; height: 128px; border-radius: 50%; border: none;
+      background: var(--ink); color: var(--bg);
+      font-family: 'Instrument Serif', serif; font-size: 30px; letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 0 0 10px var(--accent-tint), 0 12px 28px rgba(20, 20, 19, 0.18);
+      transition: transform 0.18s ease;
+    }
+    .pay-trigger:active { transform: scale(0.95); }
 
-      /* Form Controls */
-      .form-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 8px;
-      }
-      .close-btn {
-        background: none;
-        border: none;
-        color: var(--muted);
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        padding: 4px 8px;
-      }
-      label {
-        display: block;
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--muted);
-        margin: 14px 0 6px;
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
-      }
-      input,
-      select {
-        width: 100%;
-        padding: 13px 14px;
-        border-radius: 14px;
-        border: 1px solid #e0d8c8;
-        background: var(--cream);
-        color: var(--ink);
-        font-size: 15px;
-        outline: none;
-        transition: border-color 0.2s;
-      }
-      input:focus,
-      select:focus {
-        border-color: var(--accent);
-        background: var(--surface);
-      }
-      .amount-wrap {
-        position: relative;
-      }
-      .amount-prefix {
-        position: absolute;
-        left: 18px;
-        top: 50%;
-        transform: translateY(-50%);
-        font-family: "Instrument Serif", serif;
-        font-size: 32px;
-        color: var(--muted);
-      }
-      .amount-input {
-        font-family: "Instrument Serif", serif;
-        font-size: 40px;
-        text-align: center;
-        padding: 14px 16px;
-      }
+    /* Form Controls */
+    .form-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px 8px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.6px; }
+    input, select {
+      width: 100%; padding: 13px 14px; border-radius: 14px;
+      border: 1px solid #E0D8C8; background: var(--cream); color: var(--ink);
+      font-size: 15px; outline: none; transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--accent); background: var(--surface); }
+    .amount-wrap { position: relative; }
+    .amount-prefix { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-family: 'Instrument Serif', serif; font-size: 32px; color: var(--muted); }
+    .amount-input { font-family: 'Instrument Serif', serif; font-size: 40px; text-align: center; padding: 14px 16px; }
 
-      /* Category Adder */
-      .cat-row {
-        display: flex;
-        gap: 8px;
-      }
-      .add-cat-btn {
-        background: var(--cream);
-        border: 1px solid #e0d8c8;
-        color: var(--accent-dark);
-        border-radius: 14px;
-        padding: 0 16px;
-        font-size: 20px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .new-cat-box {
-        display: none;
-        gap: 8px;
-        margin-top: 8px;
-      }
-      .new-cat-box.show {
-        display: flex;
-      }
-      .save-cat-btn {
-        background: var(--accent);
-        color: #fffdf9;
-        border: none;
-        border-radius: 14px;
-        padding: 0 16px;
-        font-weight: 600;
-        cursor: pointer;
-      }
+    /* Category Adder */
+    .cat-row { display: flex; gap: 8px; }
+    .add-cat-btn { background: var(--cream); border: 1px solid #E0D8C8; color: var(--accent-dark); border-radius: 14px; padding: 0 16px; font-size: 20px; font-weight: 600; cursor: pointer; }
+    .new-cat-box { display: none; gap: 8px; margin-top: 8px; }
+    .new-cat-box.show { display: flex; }
+    .save-cat-btn { background: var(--accent); color: #FFFDF9; border: none; border-radius: 14px; padding: 0 16px; font-weight: 600; cursor: pointer; }
 
-      /* Selectable Brand Thumbnail Grid */
-      .app-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 8px;
-        margin-top: 8px;
-      }
-      @media (max-width: 340px) {
-        .app-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-      .app-btn {
-        background: var(--surface);
-        border: 1.5px solid var(--border);
-        border-radius: 16px;
-        padding: 11px 6px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 5px;
-        cursor: pointer;
-        transition: transform 0.16s ease, border-color 0.16s, background 0.16s;
-      }
-      .app-btn:active {
-        transform: scale(0.95);
-      }
-      .app-btn.selected {
-        border-color: var(--accent);
-        background: var(--accent-tint);
-        box-shadow: 0 4px 12px rgba(217, 107, 39, 0.14);
-      }
-      .app-btn span {
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--ink);
-      }
+    /* Selectable Brand Thumbnail Grid */
+    .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    @media (max-width: 340px) { .app-grid { grid-template-columns: repeat(2, 1fr); } }
+    .app-btn {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 11px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s, background 0.16s;
+    }
+    .app-btn:active { transform: scale(0.95); }
+    .app-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+      box-shadow: 0 4px 12px rgba(217, 107, 39, 0.14);
+    }
+    .app-btn span { font-size: 11px; font-weight: 700; color: var(--ink); }
 
-      /* Submit & Pay Action Pair */
-      .action-pair {
-        display: grid;
-        grid-template-columns: 1fr 1.25fr;
-        gap: 10px;
-        margin-top: 18px;
-      }
-      .btn-submit-only {
-        background: var(--cream);
-        color: var(--ink);
-        border: 1px solid #d8cfc0;
-        border-radius: 14px;
-        padding: 14px 10px;
-        font-size: 14px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: transform 0.15s ease, opacity 0.2s;
-      }
-      .btn-pay-redirect {
-        background: var(--ink);
-        color: var(--bg);
-        border: none;
-        border-radius: 14px;
-        padding: 14px 10px;
-        font-size: 14px;
-        font-weight: 700;
-        cursor: pointer;
-        box-shadow: 0 6px 16px rgba(20, 20, 19, 0.16);
-        transition: transform 0.15s ease, opacity 0.2s;
-      }
-      .btn-submit-only:active,
-      .btn-pay-redirect:active {
-        transform: scale(0.96);
-      }
-      .btn-submit-only:disabled,
-      .btn-pay-redirect:disabled {
-        opacity: 0.45;
-      }
-      .status {
-        text-align: center;
-        font-size: 13px;
-        color: var(--accent-dark);
-        font-weight: 600;
-        margin-top: 12px;
-        min-height: 18px;
-      }
+    /* Submit & Pay Action Pair */
+    .action-pair { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; margin-top: 18px; }
+    .btn-submit-only {
+      background: var(--cream); color: var(--ink); border: 1px solid #D8CFC0;
+      border-radius: 14px; padding: 14px 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+    .btn-pay-redirect {
+      background: var(--ink); color: var(--bg); border: none;
+      border-radius: 14px; padding: 14px 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(20, 20, 19, 0.16);
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+    .btn-submit-only:active, .btn-pay-redirect:active { transform: scale(0.96); }
+    .btn-submit-only:disabled, .btn-pay-redirect:disabled { opacity: 0.45; }
+    .status { text-align: center; font-size: 13px; color: var(--accent-dark); font-weight: 600; margin-top: 12px; min-height: 18px; }
 
-      /* Transactions List & Top Refresh Bar */
-      .list-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 12px;
-        padding: 0 2px;
-      }
-      .list-title {
-        font-family: "Instrument Serif", serif;
-        font-size: 24px;
-        margin: 0;
-        font-weight: 400;
-      }
-      .refresh-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--ink);
-        border-radius: 999px;
-        padding: 7px 14px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: transform 0.15s ease, border-color 0.2s;
-      }
-      .refresh-btn:active {
-        transform: scale(0.94);
-        border-color: var(--accent);
-      }
-      .refresh-btn.spinning svg {
-        animation: spin 0.7s linear infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
+    /* Transactions List & Top Refresh Bar */
+    .list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 2px; }
+    .list-title { font-family: 'Instrument Serif', serif; font-size: 24px; margin: 0; font-weight: 400; }
+    .refresh-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--ink);
+      border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s;
+    }
+    .refresh-btn:active { transform: scale(0.94); border-color: var(--accent); }
+    .refresh-btn.spinning svg { animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-      .tx-item {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 14px 16px;
-        margin-bottom: 10px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .tx-top {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        margin-bottom: 4px;
-      }
-      .tx-cat {
-        font-weight: 700;
-        font-size: 15px;
-      }
-      .tx-app {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 11px;
-        font-weight: 600;
-        padding: 2px 8px;
-        border-radius: 999px;
-        background: var(--cream);
-        color: var(--muted);
-      }
-      .tx-desc {
-        font-size: 13px;
-        color: var(--muted);
-      }
-      .tx-date {
-        font-size: 11px;
-        color: #8c857b;
-        margin-top: 3px;
-      }
-      .tx-right {
-        text-align: right;
-      }
-      .tx-amt {
-        font-family: "Instrument Serif", serif;
-        font-size: 23px;
-        color: var(--ink);
-        margin-bottom: 6px;
-      }
-      .tx-actions {
-        display: flex;
-        gap: 6px;
-        justify-content: flex-end;
-      }
-      .icon-btn {
-        background: var(--cream);
-        border: 1px solid var(--border);
-        color: var(--ink);
-        border-radius: 999px;
-        padding: 4px 10px;
-        font-size: 11px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .icon-btn.del {
-        background: var(--danger-tint);
-        color: var(--danger);
-        border-color: transparent;
-      }
+    .tx-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px 16px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .tx-item.deleting { opacity: 0.6; pointer-events: none; }
+    .tx-top { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+    .tx-cat { font-weight: 700; font-size: 15px; }
+    .tx-app { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--cream); color: var(--muted); }
+    .tx-desc { font-size: 13px; color: var(--muted); }
+    .tx-date { font-size: 11px; color: #8C857B; margin-top: 3px; }
+    .tx-right { text-align: right; }
+    .tx-amt { font-family: 'Instrument Serif', serif; font-size: 23px; color: var(--ink); margin-bottom: 6px; }
+    .tx-actions { display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
+    .icon-btn { background: var(--cream); border: 1px solid var(--border); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .icon-btn.del { background: var(--danger-tint); color: var(--danger); border-color: transparent; }
 
-      /* Report / Analyze Tab */
-      .preset-row {
-        display: flex;
-        gap: 6px;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        margin-bottom: 12px;
-      }
-      .preset-btn {
-        background: var(--cream);
-        border: 1px solid var(--border);
-        color: var(--muted);
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 600;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      .preset-btn.active {
-        background: var(--accent-tint);
-        color: var(--accent-dark);
-        border-color: var(--accent);
-      }
-      .date-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        align-items: end;
-      }
-      .date-grid input[type="date"] {
-        padding: 10px 11px;
-        font-size: 13px;
-      }
-      .filter-apply {
-        grid-column: span 2;
-        background: var(--ink);
-        color: var(--bg);
-        border: none;
-        border-radius: 12px;
-        padding: 11px;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        margin-top: 4px;
-      }
-      .report-total-label {
-        font-size: 12px;
-        color: var(--muted);
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-      .report-total-val {
-        font-family: "Instrument Serif", serif;
-        font-size: 40px;
-        margin: 2px 0 16px;
-        color: var(--ink);
-      }
-      .bar-row {
-        margin-bottom: 14px;
-      }
-      .bar-meta {
-        display: flex;
-        justify-content: space-between;
-        font-size: 13px;
-        font-weight: 600;
-        margin-bottom: 5px;
-      }
-      .bar-meta span:last-child {
-        color: var(--muted);
-      }
-      .bar-track {
-        width: 100%;
-        height: 10px;
-        background: var(--cream);
-        border-radius: 999px;
-        overflow: hidden;
-      }
-      .bar-fill {
-        height: 100%;
-        background: var(--accent);
-        border-radius: 999px;
-        width: 0%;
-        transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      }
+    /* Inline Card Delete Loader */
+    .inline-loader {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--danger-tint); color: var(--danger);
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600;
+    }
+    .mini-spinner {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid rgba(201, 59, 43, 0.25);
+      border-top-color: var(--danger);
+      animation: spin 0.65s linear infinite;
+    }
 
-      /* Modal & Setup */
-      .modal-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(20, 20, 19, 0.55);
-        backdrop-filter: blur(4px);
-        align-items: center;
-        justify-content: center;
-        padding: 18px;
-        z-index: 50;
-      }
-      .modal-backdrop.open {
-        display: flex;
-      }
-      .modal {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        padding: 22px;
-        width: 100%;
-        max-width: 390px;
-      }
-      .modal-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-top: 18px;
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: #fffdf9;
-        border: none;
-        padding: 12px;
-        border-radius: 12px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .btn-secondary {
-        background: var(--cream);
-        color: var(--ink);
-        border: 1px solid var(--border);
-        padding: 12px;
-        border-radius: 12px;
-        font-weight: 600;
-        cursor: pointer;
-      }
+    /* Report / Analyze Tab */
+    .preset-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
+    .preset-btn {
+      background: var(--cream); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .preset-btn.active { background: var(--accent-tint); color: var(--accent-dark); border-color: var(--accent); }
+    .date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+    .date-grid input[type="date"] { padding: 10px 11px; font-size: 13px; }
+    .filter-apply {
+      grid-column: span 2; background: var(--ink); color: var(--bg); border: none;
+      border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 4px;
+    }
+    .report-total-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .report-total-val { font-family: 'Instrument Serif', serif; font-size: 40px; margin: 2px 0 16px; color: var(--ink); }
+    .bar-row { margin-bottom: 14px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .bar-meta span:last-child { color: var(--muted); }
+    .bar-track { width: 100%; height: 10px; background: var(--cream); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; width: 0%; transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
-      /* Bottom Nav */
-      .nav {
-        position: fixed;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100%;
-        max-width: 430px;
-        background: rgba(250, 247, 242, 0.92);
-        backdrop-filter: blur(12px);
-        border-top: 1px solid var(--border);
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        padding: 10px 14px;
-        gap: 8px;
-      }
-      .nav-btn {
-        background: none;
-        border: none;
-        color: var(--muted);
-        font-size: 13px;
-        font-weight: 600;
-        padding: 9px 6px;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: all 0.2s;
-      }
-      .nav-btn.active {
-        background: var(--accent-tint);
-        color: var(--accent-dark);
-      }
-    </style>
-  </head>
-  <body>
-    <div class="app">
-      <div class="header">
-        <h1>QuickPay</h1>
-        <span
-          class="badge"
-          onclick="resetDeviceConfig()"
-          title="Tap to reconfigure URL/PIN"
-        >
-          <span class="badge-dot"></span
-          ><span id="syncBadge">Connecting...</span>
-        </span>
+    /* Modal & Setup */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 20, 19, 0.55); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 18px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; width: 100%; max-width: 390px; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .btn-primary { background: var(--accent); color: #FFFDF9; border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+    .btn-secondary { background: var(--cream); color: var(--ink); border: 1px solid var(--border); padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+
+    /* Bottom Nav with Icons */
+    .nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px;
+      background: rgba(250, 247, 242, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 14px 10px; gap: 8px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: 11px; font-weight: 700; padding: 7px 6px; border-radius: 16px;
+      cursor: pointer; transition: all 0.2s;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .nav-btn svg { transition: transform 0.2s ease; }
+    .nav-btn.active { background: var(--accent-tint); color: var(--accent-dark); }
+    .nav-btn.active svg { transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>QuickPay</h1>
+      <span class="badge" onclick="resetDeviceConfig()" title="Tap to reconfigure URL/PIN">
+        <span class="badge-dot"></span><span id="syncBadge">Connecting...</span>
+      </span>
+    </div>
+
+    <!-- ONE-TIME DEVICE SETUP -->
+    <div id="setupCard" class="card" style="display:none;">
+      <h2 class="hero-title" style="font-size:28px;">Connect Your Sheet</h2>
+      <p class="hero-sub" style="margin-bottom:16px;">Saved privately on this phone only. Never stored in GitHub.</p>
+      <label>Apps Script Web App URL (/exec)</label>
+      <input type="url" id="setupUrl" placeholder="https://script.google.com/macros/s/.../exec">
+      <label>Personal Secret PIN</label>
+      <input type="password" id="setupPin" placeholder="Enter your secret PIN">
+      <button class="filter-apply" style="width:100%; margin-top:18px; padding:14px;" onclick="saveDeviceConfig()">Unlock &amp; Connect</button>
+    </div>
+
+    <!-- TAB 1: PAY -->
+    <div id="viewPay" class="view active">
+      <div id="homeHero" class="card hero-box">
+        <h2 class="hero-title">Log before you pay</h2>
+        <p class="hero-sub">Record your expense first, then launch UPI or log Cash.</p>
+        <button class="pay-trigger" onclick="openPayForm()">PAY</button>
       </div>
 
-      <!-- ONE-TIME DEVICE SETUP -->
-      <div id="setupCard" class="card" style="display: none">
-        <h2 class="hero-title" style="font-size: 28px">Connect Your Sheet</h2>
-        <p class="hero-sub" style="margin-bottom: 16px">
-          Saved privately on this phone only. Never stored in GitHub.
-        </p>
-        <label>Apps Script Web App URL (/exec)</label>
-        <input
-          type="url"
-          id="setupUrl"
-          placeholder="https://script.google.com/macros/s/.../exec"
-        />
-        <label>Personal Secret PIN</label>
-        <input
-          type="password"
-          id="setupPin"
-          placeholder="Enter your secret PIN"
-        />
-        <button
-          class="filter-apply"
-          style="width: 100%; margin-top: 18px; padding: 14px"
-          onclick="saveDeviceConfig()"
-        >
-          Unlock &amp; Connect
+      <div id="payForm" class="card" style="display:none;">
+        <div class="form-top">
+          <span style="font-weight:700; font-size:14px;">New Expense</span>
+          <button class="close-btn" onclick="closePayForm()">✕ Cancel</button>
+        </div>
+
+        <label>Amount</label>
+        <div class="amount-wrap">
+          <span class="amount-prefix">₹</span>
+          <input type="number" id="amount" class="amount-input" placeholder="0" inputmode="decimal">
+        </div>
+
+        <label>Category</label>
+        <div class="cat-row">
+          <select id="category"></select>
+          <button type="button" class="add-cat-btn" onclick="toggleNewCat()">+</button>
+        </div>
+        <div class="new-cat-box" id="newCatBox">
+          <input type="text" id="newCatInput" placeholder="New category name">
+          <button type="button" class="save-cat-btn" onclick="saveNewCategory()">Add</button>
+        </div>
+
+        <label>Description</label>
+        <input type="text" id="description" placeholder="e.g., Lunch, Metro, Apples">
+
+        <label>Payment Method</label>
+        <div class="app-grid">
+          <button type="button" class="app-btn selected" data-app="GPay" onclick="selectApp('GPay')">
+            <svg width="32" height="32" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff" stroke="#E6DFD3"/><path fill="#EA4335" d="M24 14.5c2.6 0 4.9.9 6.7 2.6l5-5C32.6 9.2 28.6 7.5 24 7.5c-6.5 0-12.1 3.7-14.8 9.1l5.8 4.5c1.4-4 5.1-6.6 9-6.6z"/><path fill="#4285F4" d="M40.1 24.4c0-1.1-.1-2.2-.3-3.2H24v6.3h9.1c-.4 2.1-1.6 3.9-3.4 5.1l5.5 4.3c3.2-3 5-7.4 5-12.5z"/><path fill="#FBBC05" d="M15 28.9c-.5-1.5-.8-3.1-.8-4.9s.3-3.4.8-4.9l-5.8-4.5C7.8 17.4 7 20.6 7 24s.8 6.6 2.2 9.4l5.8-4.5z"/><path fill="#34A853" d="M24 40.5c4.6 0 8.5-1.5 11.3-4.1l-5.5-4.3c-1.5 1-3.5 1.7-5.8 1.7-3.9 0-7.6-2.6-9-6.6l-5.8 4.5c2.7 5.4 8.3 9.1 14.8 9.1z"/></svg>
+            <span>GPay</span>
+          </button>
+          <button type="button" class="app-btn" data-app="PhonePe" onclick="selectApp('PhonePe')">
+            <svg width="32" height="32" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#5F259F"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#FFF" font-size="22" font-weight="700">पे</text></svg>
+            <span>PhonePe</span>
+          </button>
+          <button type="button" class="app-btn" data-app="CRED" onclick="selectApp('CRED')">
+            <svg width="32" height="32" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="14" fill="#141413"/><path d="M15 13h18v13c0 6-9 10-9 10s-9-4-9-10V13z" fill="none" stroke="#FAF7F2" stroke-width="2.4"/><path d="M20 20h8M20 25h5" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>CRED</span>
+          </button>
+          <button type="button" class="app-btn" data-app="Cash" onclick="selectApp('Cash')">
+            <svg width="32" height="32" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#E7F3EC"/><rect x="11" y="16" width="26" height="16" rx="3" fill="#1E7E48"/><circle cx="24" cy="24" r="4" fill="#E7F3EC"/></svg>
+            <span>Cash</span>
+          </button>
+        </div>
+
+        <div class="action-pair">
+          <button type="button" class="btn-submit-only" id="btnSubmitOnly" onclick="handleExpenseSubmit(false)">Submit Only</button>
+          <button type="button" class="btn-pay-redirect" id="btnPayRedirect" onclick="handleExpenseSubmit(true)">Pay via GPay ↗</button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TRANSACTIONS -->
+    <div id="viewHistory" class="view">
+      <div class="list-header">
+        <h2 class="list-title">Recent Transactions</h2>
+        <button type="button" class="refresh-btn" id="btnRefreshTx" onclick="refreshTransactions()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          Refresh
         </button>
       </div>
-
-      <!-- TAB 1: PAY -->
-      <div id="viewPay" class="view active">
-        <div id="homeHero" class="card hero-box">
-          <h2 class="hero-title">Log before you pay</h2>
-          <p class="hero-sub">
-            Record your expense first, then launch UPI or log Cash.
-          </p>
-          <button class="pay-trigger" onclick="openPayForm()">PAY</button>
-        </div>
-
-        <div id="payForm" class="card" style="display: none">
-          <div class="form-top">
-            <span style="font-weight: 700; font-size: 14px">New Expense</span>
-            <button class="close-btn" onclick="closePayForm()">✕ Cancel</button>
-          </div>
-
-          <label>Amount</label>
-          <div class="amount-wrap">
-            <span class="amount-prefix">₹</span>
-            <input
-              type="number"
-              id="amount"
-              class="amount-input"
-              placeholder="0"
-              inputmode="decimal"
-            />
-          </div>
-
-          <label>Category</label>
-          <div class="cat-row">
-            <select id="category"></select>
-            <button type="button" class="add-cat-btn" onclick="toggleNewCat()">
-              +
-            </button>
-          </div>
-          <div class="new-cat-box" id="newCatBox">
-            <input
-              type="text"
-              id="newCatInput"
-              placeholder="New category name"
-            />
-            <button
-              type="button"
-              class="save-cat-btn"
-              onclick="saveNewCategory()"
-            >
-              Add
-            </button>
-          </div>
-
-          <label>Description</label>
-          <input
-            type="text"
-            id="description"
-            placeholder="e.g., Lunch, Metro, Apples"
-          />
-
-          <label>Payment Method</label>
-          <div class="app-grid">
-            <button
-              type="button"
-              class="app-btn selected"
-              data-app="GPay"
-              onclick="selectApp('GPay')"
-            >
-              <svg width="32" height="32" viewBox="0 0 48 48">
-                <circle cx="24" cy="24" r="22" fill="#fff" stroke="#E6DFD3" />
-                <path
-                  fill="#EA4335"
-                  d="M24 14.5c2.6 0 4.9.9 6.7 2.6l5-5C32.6 9.2 28.6 7.5 24 7.5c-6.5 0-12.1 3.7-14.8 9.1l5.8 4.5c1.4-4 5.1-6.6 9-6.6z"
-                />
-                <path
-                  fill="#4285F4"
-                  d="M40.1 24.4c0-1.1-.1-2.2-.3-3.2H24v6.3h9.1c-.4 2.1-1.6 3.9-3.4 5.1l5.5 4.3c3.2-3 5-7.4 5-12.5z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M15 28.9c-.5-1.5-.8-3.1-.8-4.9s.3-3.4.8-4.9l-5.8-4.5C7.8 17.4 7 20.6 7 24s.8 6.6 2.2 9.4l5.8-4.5z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M24 40.5c4.6 0 8.5-1.5 11.3-4.1l-5.5-4.3c-1.5 1-3.5 1.7-5.8 1.7-3.9 0-7.6-2.6-9-6.6l-5.8 4.5c2.7 5.4 8.3 9.1 14.8 9.1z"
-                />
-              </svg>
-              <span>GPay</span>
-            </button>
-            <button
-              type="button"
-              class="app-btn"
-              data-app="PhonePe"
-              onclick="selectApp('PhonePe')"
-            >
-              <svg width="32" height="32" viewBox="0 0 48 48">
-                <circle cx="24" cy="24" r="22" fill="#5F259F" />
-                <text
-                  x="50%"
-                  y="56%"
-                  dominant-baseline="middle"
-                  text-anchor="middle"
-                  fill="#FFF"
-                  font-size="22"
-                  font-weight="700"
-                >
-                  पे
-                </text>
-              </svg>
-              <span>PhonePe</span>
-            </button>
-            <button
-              type="button"
-              class="app-btn"
-              data-app="CRED"
-              onclick="selectApp('CRED')"
-            >
-              <svg width="32" height="32" viewBox="0 0 48 48">
-                <rect
-                  x="2"
-                  y="2"
-                  width="44"
-                  height="44"
-                  rx="14"
-                  fill="#141413"
-                />
-                <path
-                  d="M15 13h18v13c0 6-9 10-9 10s-9-4-9-10V13z"
-                  fill="none"
-                  stroke="#FAF7F2"
-                  stroke-width="2.4"
-                />
-                <path
-                  d="M20 20h8M20 25h5"
-                  stroke="#FAF7F2"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                />
-              </svg>
-              <span>CRED</span>
-            </button>
-            <button
-              type="button"
-              class="app-btn"
-              data-app="Cash"
-              onclick="selectApp('Cash')"
-            >
-              <svg width="32" height="32" viewBox="0 0 48 48">
-                <circle cx="24" cy="24" r="22" fill="#E7F3EC" />
-                <rect
-                  x="11"
-                  y="16"
-                  width="26"
-                  height="16"
-                  rx="3"
-                  fill="#1E7E48"
-                />
-                <circle cx="24" cy="24" r="4" fill="#E7F3EC" />
-              </svg>
-              <span>Cash</span>
-            </button>
-          </div>
-
-          <div class="action-pair">
-            <button
-              type="button"
-              class="btn-submit-only"
-              id="btnSubmitOnly"
-              onclick="handleExpenseSubmit(false)"
-            >
-              Submit Only
-            </button>
-            <button
-              type="button"
-              class="btn-pay-redirect"
-              id="btnPayRedirect"
-              onclick="handleExpenseSubmit(true)"
-            >
-              Pay via GPay ↗
-            </button>
-          </div>
-          <div class="status" id="status"></div>
-        </div>
-      </div>
-
-      <!-- TAB 2: TRANSACTIONS -->
-      <div id="viewHistory" class="view">
-        <div class="list-header">
-          <h2 class="list-title">Recent Transactions</h2>
-          <button
-            type="button"
-            class="refresh-btn"
-            id="btnRefreshTx"
-            onclick="refreshTransactions()"
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
-              <path d="M21 3v5h-5" />
-            </svg>
-            Refresh
-          </button>
-        </div>
-        <div id="txList"></div>
-      </div>
-
-      <!-- TAB 3: ANALYZE / REPORT -->
-      <div id="viewReport" class="view">
-        <div class="card">
-          <div class="preset-row">
-            <button
-              class="preset-btn active"
-              id="preMonth"
-              onclick="applyPreset('month')"
-            >
-              This Month
-            </button>
-            <button
-              class="preset-btn"
-              id="preLastMonth"
-              onclick="applyPreset('lastMonth')"
-            >
-              Last Month
-            </button>
-            <button class="preset-btn" id="pre7" onclick="applyPreset('7days')">
-              Last 7 Days
-            </button>
-          </div>
-          <div class="date-grid">
-            <div>
-              <label style="margin-top: 0">From</label>
-              <input type="date" id="repStart" />
-            </div>
-            <div>
-              <label style="margin-top: 0">To</label>
-              <input type="date" id="repEnd" />
-            </div>
-            <button class="filter-apply" onclick="loadReport()">
-              Filter &amp; Update Chart
-            </button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="report-total-label">Total Spent in Selected Period</div>
-          <div class="report-total-val" id="repTotal">₹0</div>
-          <div id="chartContainer"></div>
-        </div>
-      </div>
+      <div id="txList"></div>
     </div>
 
-    <!-- EDIT MODAL -->
-    <div class="modal-backdrop" id="editModal">
-      <div class="modal">
-        <h3
-          style="
-            font-family: 'Instrument Serif', serif;
-            font-size: 26px;
-            font-weight: 400;
-            margin: 0 0 8px;
-          "
-        >
-          Edit Transaction
-        </h3>
-        <input type="hidden" id="editId" />
-        <label>Amount (₹)</label>
-        <input type="number" id="editAmount" inputmode="decimal" />
-        <label>Category</label>
-        <select id="editCategory"></select>
-        <label>Description</label>
-        <input type="text" id="editDescription" />
-        <div class="modal-actions">
-          <button class="btn-secondary" onclick="closeEditModal()">
-            Cancel
-          </button>
-          <button class="btn-primary" onclick="saveEdit()">Save</button>
+    <!-- TAB 3: ANALYZE / REPORT -->
+    <div id="viewReport" class="view">
+      <div class="card">
+        <div class="preset-row">
+          <button class="preset-btn active" id="preMonth" onclick="applyPreset('month')">This Month</button>
+          <button class="preset-btn" id="preLastMonth" onclick="applyPreset('lastMonth')">Last Month</button>
+          <button class="preset-btn" id="pre7" onclick="applyPreset('7days')">Last 7 Days</button>
+        </div>
+        <div class="date-grid">
+          <div>
+            <label style="margin-top:0;">From</label>
+            <input type="date" id="repStart">
+          </div>
+          <div>
+            <label style="margin-top:0;">To</label>
+            <input type="date" id="repEnd">
+          </div>
+          <button class="filter-apply" onclick="loadReport()">Filter &amp; Update Chart</button>
         </div>
       </div>
+
+      <div class="card">
+        <div class="report-total-label">Total Spent in Selected Period</div>
+        <div class="report-total-val" id="repTotal">₹0</div>
+        <div id="chartContainer"></div>
+      </div>
     </div>
+  </div>
 
-    <!-- BOTTOM NAV -->
-    <div class="nav">
-      <button class="nav-btn active" id="navPay" onclick="switchTab('pay')">
-        Pay
-      </button>
-      <button class="nav-btn" id="navHistory" onclick="switchTab('history')">
-        Transactions
-      </button>
-      <button class="nav-btn" id="navReport" onclick="switchTab('report')">
-        Analyze
-      </button>
+  <!-- EDIT MODAL -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <h3 style="font-family:'Instrument Serif',serif; font-size:26px; font-weight:400; margin:0 0 8px;">Edit Transaction</h3>
+      <input type="hidden" id="editId">
+      <label>Amount (₹)</label>
+      <input type="number" id="editAmount" inputmode="decimal">
+      <label>Category</label>
+      <select id="editCategory"></select>
+      <label>Description</label>
+      <input type="text" id="editDescription">
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveEdit()">Save</button>
+      </div>
     </div>
+  </div>
 
-    <script>
-      const CAT_CACHE_KEY = "qp_cached_categories";
-      const DEFAULT_CATS = [
-        "Food",
-        "Transport",
-        "Fruits",
-        "Snacks",
-        "Groceries",
-        "Other",
-      ];
-      let categories = [];
-      let transactions = [];
-      let selectedApp = "GPay";
+  <!-- BOTTOM NAV WITH TAB ICONS -->
+  <div class="nav">
+    <button class="nav-btn active" id="navPay" onclick="switchTab('pay')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+      <span>Pay</span>
+    </button>
+    <button class="nav-btn" id="navHistory" onclick="switchTab('history')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+      <span>Transactions</span>
+    </button>
+    <button class="nav-btn" id="navReport" onclick="switchTab('report')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Analyze</span>
+    </button>
+  </div>
 
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js");
+  <script>
+    const CAT_CACHE_KEY = 'qp_cached_categories';
+    const DEFAULT_CATS = ['Food', 'Transport', 'Fruits', 'Snacks', 'Groceries', 'Other'];
+    let categories = [];
+    let transactions = [];
+    let selectedApp = 'GPay';
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+
+    function getConfig() {
+      return {
+        url: localStorage.getItem('qp_api_url') || '',
+        pin: localStorage.getItem('qp_secret_pin') || ''
+      };
+    }
+
+    function saveDeviceConfig() {
+      const url = document.getElementById('setupUrl').value.trim();
+      const pin = document.getElementById('setupPin').value.trim();
+      if (!url || !pin) return;
+      localStorage.setItem('qp_api_url', url);
+      localStorage.setItem('qp_secret_pin', pin);
+      document.getElementById('setupCard').style.display = 'none';
+      loadInitialData();
+    }
+
+    function resetDeviceConfig() {
+      if (confirm('Reconfigure Apps Script URL or Secret PIN on this device?')) {
+        document.getElementById('setupUrl').value = getConfig().url;
+        document.getElementById('setupPin').value = getConfig().pin;
+        document.getElementById('setupCard').style.display = 'block';
       }
+    }
 
-      function getConfig() {
-        return {
-          url: localStorage.getItem("qp_api_url") || "",
-          pin: localStorage.getItem("qp_secret_pin") || "",
-        };
+    function loadCachedCategories() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(CAT_CACHE_KEY) || 'null');
+        categories = (Array.isArray(cached) && cached.length) ? cached : DEFAULT_CATS.slice();
+      } catch (e) {
+        categories = DEFAULT_CATS.slice();
       }
+      renderCategories();
+    }
 
-      function saveDeviceConfig() {
-        const url = document.getElementById("setupUrl").value.trim();
-        const pin = document.getElementById("setupPin").value.trim();
-        if (!url || !pin) return;
-        localStorage.setItem("qp_api_url", url);
-        localStorage.setItem("qp_secret_pin", pin);
-        document.getElementById("setupCard").style.display = "none";
-        loadInitialData();
-      }
-
-      function resetDeviceConfig() {
-        if (
-          confirm("Reconfigure Apps Script URL or Secret PIN on this device?")
-        ) {
-          document.getElementById("setupUrl").value = getConfig().url;
-          document.getElementById("setupPin").value = getConfig().pin;
-          document.getElementById("setupCard").style.display = "block";
-        }
-      }
-
-      /* Instant Category Cache Hydration */
-      function loadCachedCategories() {
-        try {
-          const cached = JSON.parse(
-            localStorage.getItem(CAT_CACHE_KEY) || "null"
-          );
-          categories =
-            Array.isArray(cached) && cached.length
-              ? cached
-              : DEFAULT_CATS.slice();
-        } catch (e) {
-          categories = DEFAULT_CATS.slice();
-        }
+    function updateCategoryCache(freshList) {
+      if (Array.isArray(freshList) && freshList.length) {
+        categories = freshList;
+        localStorage.setItem(CAT_CACHE_KEY, JSON.stringify(freshList));
         renderCategories();
       }
+    }
 
-      function updateCategoryCache(freshList) {
-        if (Array.isArray(freshList) && freshList.length) {
-          categories = freshList;
-          localStorage.setItem(CAT_CACHE_KEY, JSON.stringify(freshList));
-          renderCategories();
-        }
+    async function callApi(payload) {
+      const { url, pin } = getConfig();
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, pin })
+      });
+      const data = await res.json();
+      if (data.status === 'error') throw new Error(data.message);
+      return data;
+    }
+
+    async function loadInitialData() {
+      loadCachedCategories();
+
+      const { url, pin } = getConfig();
+      if (!url || !pin) {
+        document.getElementById('setupCard').style.display = 'block';
+        document.getElementById('syncBadge').textContent = 'Setup Needed';
+        return;
       }
-
-      async function callApi(payload) {
-        const { url, pin } = getConfig();
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ ...payload, pin }),
-        });
+      try {
+        document.getElementById('syncBadge').textContent = 'Syncing...';
+        const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
         const data = await res.json();
-        if (data.status === "error") throw new Error(data.message);
-        return data;
-      }
-
-      async function loadInitialData() {
-        loadCachedCategories(); // Immediate render from localStorage (0ms latency)
-
-        const { url, pin } = getConfig();
-        if (!url || !pin) {
-          document.getElementById("setupCard").style.display = "block";
-          document.getElementById("syncBadge").textContent = "Setup Needed";
-          return;
-        }
-        try {
-          document.getElementById("syncBadge").textContent = "Syncing...";
-          const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
-          const data = await res.json();
-          if (data.status === "error") throw new Error(data.message);
-          updateCategoryCache(data.categories);
-          transactions = data.transactions || [];
-          renderTransactions();
-          document.getElementById("syncBadge").textContent = "Sheet Synced";
-        } catch (err) {
-          document.getElementById("syncBadge").textContent = "Auth Error";
-          document.getElementById("setupCard").style.display = "block";
-          alert(err.message);
-        }
-      }
-
-      async function refreshTransactions() {
-        const { url, pin } = getConfig();
-        if (!url || !pin) return;
-        const btn = document.getElementById("btnRefreshTx");
-        btn.classList.add("spinning");
-        document.getElementById("syncBadge").textContent = "Refreshing...";
-        try {
-          const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
-          const data = await res.json();
-          if (data.status === "error") throw new Error(data.message);
-          updateCategoryCache(data.categories);
-          transactions = data.transactions || [];
-          renderTransactions();
-          document.getElementById("syncBadge").textContent = "Sheet Synced";
-        } catch (err) {
-          document.getElementById("syncBadge").textContent = "Sync Failed";
-          alert(err.message);
-        } finally {
-          btn.classList.remove("spinning");
-        }
-      }
-
-      function switchTab(tab) {
-        ["pay", "history", "report"].forEach((t) => {
-          const viewId =
-            t === "pay"
-              ? "viewPay"
-              : t === "history"
-              ? "viewHistory"
-              : "viewReport";
-          const navId =
-            t === "pay"
-              ? "navPay"
-              : t === "history"
-              ? "navHistory"
-              : "navReport";
-          document.getElementById(viewId).classList.toggle("active", tab === t);
-          document.getElementById(navId).classList.toggle("active", tab === t);
-        });
-        if (tab === "report" && !document.getElementById("repStart").value) {
-          applyPreset("month");
-        }
-      }
-
-      function openPayForm() {
-        document.getElementById("homeHero").style.display = "none";
-        document.getElementById("payForm").style.display = "block";
-        document.getElementById("amount").focus();
-      }
-
-      function closePayForm() {
-        document.getElementById("payForm").style.display = "none";
-        document.getElementById("homeHero").style.display = "block";
-        document.getElementById("status").textContent = "";
-      }
-
-      function renderCategories() {
-        const currentVal = document.getElementById("category").value;
-        const options = categories
-          .map((c) => `<option value="${c}">${c}</option>`)
-          .join("");
-        document.getElementById("category").innerHTML = options;
-        document.getElementById("editCategory").innerHTML = options;
-        if (currentVal && categories.includes(currentVal)) {
-          document.getElementById("category").value = currentVal;
-        }
-      }
-
-      function toggleNewCat() {
-        const box = document.getElementById("newCatBox");
-        box.classList.toggle("show");
-        if (box.classList.contains("show"))
-          document.getElementById("newCatInput").focus();
-      }
-
-      async function saveNewCategory() {
-        const val = document.getElementById("newCatInput").value.trim();
-        if (!val) return;
-
-        // Optimistic cache update so dropdown updates immediately
-        if (!categories.some((c) => c.toLowerCase() === val.toLowerCase())) {
-          updateCategoryCache([...categories, val]);
-        }
-        document.getElementById("category").value = val;
-        document.getElementById("newCatInput").value = "";
-        document.getElementById("newCatBox").classList.remove("show");
-
-        document.getElementById("syncBadge").textContent = "Saving...";
-        const data = await callApi({ action: "addCategory", category: val });
+        if (data.status === 'error') throw new Error(data.message);
         updateCategoryCache(data.categories);
-        document.getElementById("category").value = val;
-        document.getElementById("syncBadge").textContent = "Sheet Synced";
+        transactions = data.transactions || [];
+        renderTransactions();
+        document.getElementById('syncBadge').textContent = 'Sheet Synced';
+      } catch (err) {
+        document.getElementById('syncBadge').textContent = 'Auth Error';
+        document.getElementById('setupCard').style.display = 'block';
+        alert(err.message);
+      }
+    }
+
+    async function refreshTransactions() {
+      const { url, pin } = getConfig();
+      if (!url || !pin) return;
+      const btn = document.getElementById('btnRefreshTx');
+      btn.classList.add('spinning');
+      document.getElementById('syncBadge').textContent = 'Refreshing...';
+      try {
+        const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
+        const data = await res.json();
+        if (data.status === 'error') throw new Error(data.message);
+        updateCategoryCache(data.categories);
+        transactions = data.transactions || [];
+        renderTransactions();
+        document.getElementById('syncBadge').textContent = 'Sheet Synced';
+      } catch (err) {
+        document.getElementById('syncBadge').textContent = 'Sync Failed';
+        alert(err.message);
+      } finally {
+        btn.classList.remove('spinning');
+      }
+    }
+
+    function switchTab(tab) {
+      ['pay', 'history', 'report'].forEach(t => {
+        const viewId = t === 'pay' ? 'viewPay' : (t === 'history' ? 'viewHistory' : 'viewReport');
+        const navId = t === 'pay' ? 'navPay' : (t === 'history' ? 'navHistory' : 'navReport');
+        document.getElementById(viewId).classList.toggle('active', tab === t);
+        document.getElementById(navId).classList.toggle('active', tab === t);
+      });
+      if (tab === 'report' && !document.getElementById('repStart').value) {
+        applyPreset('month');
+      }
+    }
+
+    function openPayForm() {
+      document.getElementById('homeHero').style.display = 'none';
+      document.getElementById('payForm').style.display = 'block';
+      document.getElementById('amount').focus();
+    }
+
+    function closePayForm() {
+      document.getElementById('payForm').style.display = 'none';
+      document.getElementById('homeHero').style.display = 'block';
+      document.getElementById('status').textContent = '';
+    }
+
+    function renderCategories() {
+      const currentVal = document.getElementById('category').value;
+      const options = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('category').innerHTML = options;
+      document.getElementById('editCategory').innerHTML = options;
+      if (currentVal && categories.includes(currentVal)) {
+        document.getElementById('category').value = currentVal;
+      }
+    }
+
+    function toggleNewCat() {
+      const box = document.getElementById('newCatBox');
+      box.classList.toggle('show');
+      if (box.classList.contains('show')) document.getElementById('newCatInput').focus();
+    }
+
+    async function saveNewCategory() {
+      const val = document.getElementById('newCatInput').value.trim();
+      if (!val) return;
+
+      if (!categories.some(c => c.toLowerCase() === val.toLowerCase())) {
+        updateCategoryCache([...categories, val]);
+      }
+      document.getElementById('category').value = val;
+      document.getElementById('newCatInput').value = '';
+      document.getElementById('newCatBox').classList.remove('show');
+
+      document.getElementById('syncBadge').textContent = 'Saving...';
+      const data = await callApi({ action: 'addCategory', category: val });
+      updateCategoryCache(data.categories);
+      document.getElementById('category').value = val;
+      document.getElementById('syncBadge').textContent = 'Sheet Synced';
+    }
+
+    function selectApp(app) {
+      selectedApp = app;
+      document.querySelectorAll('.app-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.app === app);
+      });
+      const payBtn = document.getElementById('btnPayRedirect');
+      if (app === 'Cash') {
+        payBtn.style.display = 'none';
+        document.querySelector('.action-pair').style.gridTemplateColumns = '1fr';
+      } else {
+        payBtn.style.display = 'block';
+        payBtn.textContent = `Pay via ${app} ↗`;
+        document.querySelector('.action-pair').style.gridTemplateColumns = '1fr 1.25fr';
+      }
+    }
+
+    /* Reliable Android App Launcher for GPay, PhonePe & CRED */
+    function launchPaymentApp(app) {
+      const routes = {
+        GPay: {
+          primary: 'tez://upi/pay',
+          intent: 'intent://upi/pay#Intent;scheme=tez;package=com.google.android.apps.nbu.paisa.user;end'
+        },
+        PhonePe: {
+          primary: 'phonepe://pay',
+          intent: 'intent://pay#Intent;scheme=phonepe;package=com.phonepe.app;end'
+        },
+        CRED: {
+          primary: 'credpay://upi/pay',
+          intent: 'intent://upi/pay#Intent;scheme=credpay;package=com.dreamplug.androidapp;end'
+        }
+      };
+
+      const target = routes[app];
+      if (!target) return;
+
+      // Trigger native Android intent via anchor click for reliable PWA handoff
+      const link = document.createElement('a');
+      link.href = target.intent;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    async function handleExpenseSubmit(shouldRedirect) {
+      const amount = document.getElementById('amount').value;
+      const category = document.getElementById('category').value;
+      const description = document.getElementById('description').value.trim();
+      const status = document.getElementById('status');
+      const btnSubmit = document.getElementById('btnSubmitOnly');
+      const btnPay = document.getElementById('btnPayRedirect');
+
+      if (!amount || Number(amount) <= 0) {
+        status.textContent = 'Enter a valid amount first.';
+        return;
       }
 
-      function selectApp(app) {
-        selectedApp = app;
-        document.querySelectorAll(".app-btn").forEach((btn) => {
-          btn.classList.toggle("selected", btn.dataset.app === app);
+      btnSubmit.disabled = true;
+      btnPay.disabled = true;
+      status.textContent = 'Recording in Google Sheet...';
+
+      try {
+        const data = await callApi({
+          action: 'logTransaction',
+          tx: { amount, category, description, app: selectedApp }
         });
-        const payBtn = document.getElementById("btnPayRedirect");
-        if (app === "Cash") {
-          payBtn.style.display = "none";
-          document.querySelector(".action-pair").style.gridTemplateColumns =
-            "1fr";
-        } else {
-          payBtn.style.display = "block";
-          payBtn.textContent = `Pay via ${app} ↗`;
-          document.querySelector(".action-pair").style.gridTemplateColumns =
-            "1fr 1.25fr";
-        }
-      }
+        transactions = data.transactions;
+        renderTransactions();
+        document.getElementById('amount').value = '';
+        document.getElementById('description').value = '';
+        btnSubmit.disabled = false;
+        btnPay.disabled = false;
 
-      async function handleExpenseSubmit(shouldRedirect) {
-        const amount = document.getElementById("amount").value;
-        const category = document.getElementById("category").value;
-        const description = document.getElementById("description").value.trim();
-        const status = document.getElementById("status");
-        const btnSubmit = document.getElementById("btnSubmitOnly");
-        const btnPay = document.getElementById("btnPayRedirect");
-
-        if (!amount || Number(amount) <= 0) {
-          status.textContent = "Enter a valid amount first.";
+        if (!shouldRedirect || selectedApp === 'Cash') {
+          status.textContent = 'Expense recorded!';
+          setTimeout(closePayForm, 750);
           return;
         }
 
-        btnSubmit.disabled = true;
-        btnPay.disabled = true;
-        status.textContent = "Recording in Google Sheet...";
-
-        try {
-          const data = await callApi({
-            action: "logTransaction",
-            tx: { amount, category, description, app: selectedApp },
-          });
-          transactions = data.transactions;
-          renderTransactions();
-          document.getElementById("amount").value = "";
-          document.getElementById("description").value = "";
-          btnSubmit.disabled = false;
-          btnPay.disabled = false;
-
-          if (!shouldRedirect || selectedApp === "Cash") {
-            status.textContent = "Expense recorded!";
-            setTimeout(closePayForm, 750);
-            return;
-          }
-
-          status.textContent = `Recorded! Opening ${selectedApp}...`;
-          closePayForm();
-          const packages = {
-            GPay: "com.google.android.apps.nbu.paisa.user",
-            PhonePe: "com.phonepe.app",
-            CRED: "com.dreamplug.androidapp",
-          };
-          window.location.href = `intent://pay#Intent;scheme=upi;package=${packages[selectedApp]};end`;
-        } catch (err) {
-          status.textContent = "Error: " + err.message;
-          btnSubmit.disabled = false;
-          btnPay.disabled = false;
-        }
+        const appToOpen = selectedApp;
+        status.textContent = `Recorded! Opening ${appToOpen}...`;
+        closePayForm();
+        launchPaymentApp(appToOpen);
+      } catch (err) {
+        status.textContent = 'Error: ' + err.message;
+        btnSubmit.disabled = false;
+        btnPay.disabled = false;
       }
+    }
 
-      function renderTransactions() {
-        const container = document.getElementById("txList");
-        if (!transactions.length) {
-          container.innerHTML =
-            '<div class="card hero-box"><p class="hero-sub" style="margin:0;">No transactions recorded yet.</p></div>';
-          return;
-        }
-        container.innerHTML = transactions
-          .map(
-            (tx) => `
-        <div class="tx-item">
+    function renderTransactions() {
+      const container = document.getElementById('txList');
+      if (!transactions.length) {
+        container.innerHTML = '<div class="card hero-box"><p class="hero-sub" style="margin:0;">No transactions recorded yet.</p></div>';
+        return;
+      }
+      container.innerHTML = transactions.map(tx => `
+        <div class="tx-item" id="tx-card-${tx.id}">
           <div>
             <div class="tx-top">
               <span class="tx-cat">${tx.category}</span>
               <span class="tx-app">${tx.app}</span>
             </div>
-            ${
-              tx.description
-                ? `<div class="tx-desc">${tx.description}</div>`
-                : ""
-            }
+            ${tx.description ? `<div class="tx-desc">${tx.description}</div>` : ''}
             <div class="tx-date">${tx.date}</div>
           </div>
           <div class="tx-right">
             <div class="tx-amt">₹${tx.amount}</div>
-            <div class="tx-actions">
-              <button class="icon-btn" onclick="openEditModal('${
-                tx.id
-              }')">Edit</button>
-              <button class="icon-btn del" onclick="removeTx('${
-                tx.id
-              }')">Delete</button>
+            <div class="tx-actions" id="tx-actions-${tx.id}">
+              <button class="icon-btn" onclick="openEditModal('${tx.id}')">Edit</button>
+              <button class="icon-btn del" onclick="removeTx('${tx.id}')">Delete</button>
             </div>
           </div>
         </div>
-      `
-          )
-          .join("");
+      `).join('');
+    }
+
+    function openEditModal(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('editId').value = tx.id;
+      document.getElementById('editAmount').value = tx.amount;
+      document.getElementById('editCategory').value = tx.category;
+      document.getElementById('editDescription').value = tx.description;
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('open');
+    }
+
+    async function saveEdit() {
+      const id = document.getElementById('editId').value;
+      const amount = document.getElementById('editAmount').value;
+      const category = document.getElementById('editCategory').value;
+      const description = document.getElementById('editDescription').value.trim();
+      if (!amount || Number(amount) <= 0) return;
+
+      closeEditModal();
+      document.getElementById('syncBadge').textContent = 'Updating...';
+      const data = await callApi({ action: 'updateTransaction', tx: { id, amount, category, description } });
+      transactions = data.transactions;
+      renderTransactions();
+      document.getElementById('syncBadge').textContent = 'Sheet Synced';
+    }
+
+    async function removeTx(id) {
+      const card = document.getElementById(`tx-card-${id}`);
+      const actions = document.getElementById(`tx-actions-${id}`);
+
+      if (card) card.classList.add('deleting');
+      if (actions) {
+        actions.innerHTML = `<span class="inline-loader"><span class="mini-spinner"></span>Deleting...</span>`;
       }
+      document.getElementById('syncBadge').textContent = 'Deleting...';
 
-      function openEditModal(id) {
-        const tx = transactions.find((t) => t.id === id);
-        if (!tx) return;
-        document.getElementById("editId").value = tx.id;
-        document.getElementById("editAmount").value = tx.amount;
-        document.getElementById("editCategory").value = tx.category;
-        document.getElementById("editDescription").value = tx.description;
-        document.getElementById("editModal").classList.add("open");
-      }
-
-      function closeEditModal() {
-        document.getElementById("editModal").classList.remove("open");
-      }
-
-      async function saveEdit() {
-        const id = document.getElementById("editId").value;
-        const amount = document.getElementById("editAmount").value;
-        const category = document.getElementById("editCategory").value;
-        const description = document
-          .getElementById("editDescription")
-          .value.trim();
-        if (!amount || Number(amount) <= 0) return;
-
-        closeEditModal();
-        document.getElementById("syncBadge").textContent = "Updating...";
-        const data = await callApi({
-          action: "updateTransaction",
-          tx: { id, amount, category, description },
-        });
+      try {
+        const data = await callApi({ action: 'deleteTransaction', id });
         transactions = data.transactions;
         renderTransactions();
-        document.getElementById("syncBadge").textContent = "Sheet Synced";
-      }
-
-      async function removeTx(id) {
-        document.getElementById("syncBadge").textContent = "Deleting...";
-        const data = await callApi({ action: "deleteTransaction", id });
-        transactions = data.transactions;
+        document.getElementById('syncBadge').textContent = 'Sheet Synced';
+      } catch (err) {
+        if (card) card.classList.remove('deleting');
         renderTransactions();
-        document.getElementById("syncBadge").textContent = "Sheet Synced";
+        document.getElementById('syncBadge').textContent = 'Error';
+        alert('Failed to delete: ' + err.message);
+      }
+    }
+
+    /* REPORT / ANALYZE BAR CHART */
+    function formatYMD(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function applyPreset(type) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      const now = new Date();
+      let start, end;
+
+      if (type === 'month') {
+        document.getElementById('preMonth').classList.add('active');
+        start = new Date(now.getFullYear(), now.getMonth(), 1);
+        end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+      } else if (type === 'lastMonth') {
+        document.getElementById('preLastMonth').classList.add('active');
+        start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        end = new Date(now.getFullYear(), now.getMonth(), 0);
+      } else {
+        document.getElementById('pre7').classList.add('active');
+        end = now;
+        start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
       }
 
-      /* REPORT / ANALYZE BAR CHART */
-      function formatYMD(d) {
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return `${y}-${m}-${day}`;
+      document.getElementById('repStart').value = formatYMD(start);
+      document.getElementById('repEnd').value = formatYMD(end);
+      loadReport();
+    }
+
+    async function loadReport() {
+      const { url, pin } = getConfig();
+      const startDate = document.getElementById('repStart').value;
+      const endDate = document.getElementById('repEnd').value;
+      const chartBox = document.getElementById('chartContainer');
+      chartBox.innerHTML = '<p class="hero-sub" style="margin:0;">Loading report...</p>';
+
+      const query = `${url}?pin=${encodeURIComponent(pin)}&action=report&startDate=${startDate}&endDate=${endDate}`;
+      const res = await fetch(query);
+      const data = await res.json();
+      if (data.status === 'error') {
+        chartBox.innerHTML = `<p class="hero-sub" style="color:var(--danger);">${data.message}</p>`;
+        return;
       }
 
-      function applyPreset(type) {
-        document
-          .querySelectorAll(".preset-btn")
-          .forEach((b) => b.classList.remove("active"));
-        const now = new Date();
-        let start, end;
+      const totals = {};
+      let grandTotal = 0;
+      (data.transactions || []).forEach(tx => {
+        const amt = Number(tx.amount) || 0;
+        totals[tx.category] = (totals[tx.category] || 0) + amt;
+        grandTotal += amt;
+      });
 
-        if (type === "month") {
-          document.getElementById("preMonth").classList.add("active");
-          start = new Date(now.getFullYear(), now.getMonth(), 1);
-          end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-        } else if (type === "lastMonth") {
-          document.getElementById("preLastMonth").classList.add("active");
-          start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-          end = new Date(now.getFullYear(), now.getMonth(), 0);
-        } else {
-          document.getElementById("pre7").classList.add("active");
-          end = now;
-          start = new Date(
-            now.getFullYear(),
-            now.getMonth(),
-            now.getDate() - 6
-          );
-        }
+      document.getElementById('repTotal').textContent = '₹' + grandTotal.toLocaleString('en-IN');
 
-        document.getElementById("repStart").value = formatYMD(start);
-        document.getElementById("repEnd").value = formatYMD(end);
-        loadReport();
+      const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+      if (!sorted.length) {
+        chartBox.innerHTML = '<p class="hero-sub" style="margin:0;">No expenses recorded in this date range.</p>';
+        return;
       }
 
-      async function loadReport() {
-        const { url, pin } = getConfig();
-        const startDate = document.getElementById("repStart").value;
-        const endDate = document.getElementById("repEnd").value;
-        const chartBox = document.getElementById("chartContainer");
-        chartBox.innerHTML =
-          '<p class="hero-sub" style="margin:0;">Loading report...</p>';
-
-        const query = `${url}?pin=${encodeURIComponent(
-          pin
-        )}&action=report&startDate=${startDate}&endDate=${endDate}`;
-        const res = await fetch(query);
-        const data = await res.json();
-        if (data.status === "error") {
-          chartBox.innerHTML = `<p class="hero-sub" style="color:var(--danger);">${data.message}</p>`;
-          return;
-        }
-
-        const totals = {};
-        let grandTotal = 0;
-        (data.transactions || []).forEach((tx) => {
-          const amt = Number(tx.amount) || 0;
-          totals[tx.category] = (totals[tx.category] || 0) + amt;
-          grandTotal += amt;
-        });
-
-        document.getElementById("repTotal").textContent =
-          "₹" + grandTotal.toLocaleString("en-IN");
-
-        const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-        if (!sorted.length) {
-          chartBox.innerHTML =
-            '<p class="hero-sub" style="margin:0;">No expenses recorded in this date range.</p>';
-          return;
-        }
-
-        const maxVal = sorted[0][1];
-        chartBox.innerHTML = sorted
-          .map(([cat, val]) => {
-            const pct = Math.round((val / grandTotal) * 100);
-            const width = Math.max(4, Math.round((val / maxVal) * 100));
-            return `
+      const maxVal = sorted[0][1];
+      chartBox.innerHTML = sorted.map(([cat, val]) => {
+        const pct = Math.round((val / grandTotal) * 100);
+        const width = Math.max(4, Math.round((val / maxVal) * 100));
+        return `
           <div class="bar-row">
             <div class="bar-meta">
               <span>${cat}</span>
-              <span>₹${val.toLocaleString("en-IN")} (${pct}%)</span>
+              <span>₹${val.toLocaleString('en-IN')} (${pct}%)</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill" style="width:${width}%"></div>
             </div>
           </div>
         `;
-          })
-          .join("");
-      }
+      }).join('');
+    }
 
-      window.onload = loadInitialData;
-    </script>
-  </body>
+    window.onload = loadInitialData;
+  </script>
+</body>
 </html>
