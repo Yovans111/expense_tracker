@@ -1,5 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#D96B27" />
-  <circle cx="256" cy="256" r="196" fill="none" stroke="#FAF7F2" stroke-opacity="0.22" stroke-width="8" />
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-size="280" font-weight="bold" fill="#FAF7F2">₹</text>
+  <rect x="148" y="138" width="212" height="100" rx="22" fill="#fffdf9" stroke="#e6dfd3"
+    stroke-width="3" />
+
+  <path d="M192 172 L214 190 L248 154" fill="none" stroke="#d96b27" stroke-width="11"
+    stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="272" y="160" width="60" height="10" rx="5" fill="#f5f0e6" />
+  <rect x="272" y="180" width="40" height="10" rx="5" fill="#fbece2" />
+
+  <path
+    d="M112 184 C112 168 125 156 141 156 L148 156 L148 190 C148 196 153 200 159 200 L368 200 C386 200 400 214 400 232 L400 344 C400 374 376 398 346 398 L166 398 C136 398 112 374 112 344 Z"
+    fill="#d96b27" />
+
+  <path d="M112 184 C112 168 125 156 141 156 L160 156 C172 156 180 164 180 176 L180 200 L112 200 Z"
+    fill="#d96b27" />
+
+  <path d="M148 336 L196 296 L232 320 L282 268" fill="none" stroke="#fffdf9" stroke-width="14"
+    stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M254 266 L284 266 L284 296" fill="none" stroke="#fffdf9" stroke-width="14"
+    stroke-linecap="round" stroke-linejoin="round" />
+
+  <path
+    d="M316 268 L400 268 L400 330 L316 330 C298.879 330 285 316.121 285 299 C285 281.879 298.879 268 316 268 Z"
+    fill="#b85418" />
+  <path
+    d="M322 264 L400 264 L400 326 L322 326 C304.879 326 291 312.121 291 295 C291 277.879 304.879 264 322 264 Z"
+    fill="#fffdf9" />
+
+  <circle cx="324" cy="295" r="14" fill="#d96b27" />
+  <circle cx="324" cy="295" r="5" fill="#fbece2" />
 </svg>

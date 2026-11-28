@@ -1,6 +1,6 @@
 {
-  "name": "Expense Tracker",
-  "short_name": "Quickpay",
+  "name": "Expenso – Daily Expense Tracker",
+  "short_name": "Expenso",
   "description": "Personal UPI & Cash Expense Tracker",
   "start_url": "./index.html",
   "scope": "./",
